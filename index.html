@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lost &amp; Found System</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <noscript>
+    <div class="fatal">This app needs JavaScript enabled.</div>
+  </noscript>
+
+  <header>
+    <h1>Lost &amp; Found System</h1>
+  </header>
+
+  <div id="topbar" class="topbar" style="display:none">
+    <span id="sessionInfo" class="session-badge"></span>
+    <div class="spacer"></div>
+    <button type="button" class="btn danger" id="btnReset">Reset App</button>
+    <button type="button" class="btn danger" id="btnLogout">Logout</button>
+  </div>
+
+  <nav id="mainNav" style="display:none">
+    <button type="button" data-target="home">🏠 Home</button>
+    <button type="button" data-target="report">📝 Report Item</button>
+    <button type="button" data-target="claim">📦 Claim Item</button>
+  </nav>
+
+  <div id="statusBar" class="status-bar">Checking backend...</div>
+
+  <!-- ===== AUTH PAGES ===== -->
+  <section id="login" class="page" style="display:block">
+    <div class="card">
+      <h2>Student Login</h2>
+      <form id="loginForm">
+        <input type="text" id="loginStudentId" placeholder="Student ID" autocomplete="username" required />
+        <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" required />
+        <button class="btn primary" type="submit">Login</button>
+      </form>
+      <p class="muted">No account yet? <a href="#" data-link="register">Create one</a></p>
+    </div>
+  </section>
+
+  <section id="register" class="page">
+    <div class="card">
+      <h2>Create Student Account</h2>
+      <form id="registerForm">
+        <input type="text" id="regName" placeholder="Full Name" required />
+        <input type="text" id="regStudentId" placeholder="Student ID (e.g., 2026-12345)" required />
+        <input type="password" id="regPassword" placeholder="Password (min 6)" minlength="6" required />
+        <button class="btn primary" type="submit">Register</button>
+      </form>
+      <p class="muted">Already registered? <a href="#" data-link="login">Go to Login</a></p>
+    </div>
+  </section>
+
+  <!-- ===== APP PAGES ===== -->
+  <section id="home" class="page">
+    <h2>All Items</h2>
+    <div id="itemsList"></div>
+  </section>
+
+  <section id="report" class="page">
+    <h2>Report Lost or Found Item</h2>
+    <form id="reportForm">
+      <div class="grid-2">
+        <input type="text" name="name" id="itemName" placeholder="Item Name" required />
+        <input type="date" name="report_date" id="itemDate" required />
+      </div>
+      <div class="grid-2">
+        <input type="text" name="location" id="itemLoc" placeholder="Location" required />
+        <select name="report_type" id="reportType">
+          <option value="Found">Found</option>
+          <option value="Lost">Lost</option>
+        </select>
+      </div>
+      <textarea name="description" id="itemDesc" placeholder="Description (optional)"></textarea>
+
+      <label for="itemImage"><strong>Image (optional)</strong></label>
+      <input type="file" id="itemImage" name="image" accept="image/*" />
+      <div id="imgPreview" class="img-preview"></div>
+
+      <button class="btn primary" type="submit">Submit Report</button>
+    </form>
+  </section>
+
+  <section id="claim" class="page">
+    <h2>Claim an Item</h2>
+    <div id="claimList"></div>
+  </section>
+
+  <footer class="footer">
+    <small>Frontend hosted on Vercel • Connects to your own backend API</small>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

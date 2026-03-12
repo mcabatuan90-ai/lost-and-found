@@ -1,0 +1,31 @@
+
+:root{
+  --primary:#007bff; --primary-hover:#0056b3; --bg:#f7f8fa; --card:#fff; --text:#222;
+  --danger:#c0392b; --success:#2e7d32; --muted:#6b7280; --border:#e5e7eb;
+}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0;padding:20px;background:var(--bg);color:var(--text)}
+header h1{text-align:center;margin:0 0 12px}
+.topbar{display:flex;align-items:center;gap:12px;margin:8px 0 16px}
+.session-badge{background:#eef5ff;border:1px solid #cfe0ff;padding:6px 10px;border-radius:16px;font-size:13px}
+.spacer{flex:1}
+nav{display:flex;gap:8px;justify-content:center;margin:10px 0 16px}
+nav button{padding:10px 16px;border:none;border-radius:6px;background:var(--primary);color:#fff;cursor:pointer}
+nav button:hover{background:var(--primary-hover)}
+.page{display:none}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;max-width:520px;margin:0 auto 16px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+input,textarea,select{width:100%;padding:10px;border:1px solid var(--border);border-radius:6px;margin:6px 0 12px;font-size:14px;background:#fff}
+.btn{padding:10px 16px;border:none;border-radius:6px;cursor:pointer}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.primary:hover{background:var(--primary-hover)}
+.btn.danger{background:var(--danger);color:#fff}
+.btn.success{background:var(--success);color:#fff}
+.muted{color:var(--muted)}
+.item{background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px;margin:8px 0;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.item .thumb{display:block;width:100%;max-width:280px;border-radius:6px;margin:8px 0;border:1px solid var(--border)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.grid-2{grid-template-columns:1fr}}
+.status-bar{background:#fff;border:1px dashed #cbd5e1;color:#334155;padding:8px 12px;border-radius:6px;margin:8px auto 16px;max-width:920px}
+.img-preview img{max-width:220px;border:1px solid var(--border);border-radius:6px}
+.footer{margin-top:24px;text-align:center;color:var(--muted)}
+.fatal{color:#b00020;background:#fde7ea;padding:12px;border:1px solid #f5b5bf;border-radius:6px;margin:8px 0 16px}
